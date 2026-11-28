@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selen Pro References</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: short gradient header; sticky language bar; compact slide index; numbered reference cards (the main content); product summary; footer. Single light theme, Zandra navy/teal. */
+:root {
+  --navy: #0b3a8f;
+  --navy-deep: #06265f;
+  --teal: #13a6cc;
+  --teal-bright: #5fd3ef;
+  --teal-soft: #e4f5fa;
+  --paper: #f3f7fc;
+  --card: #ffffff;
+  --ink: #14213a;
+  --muted: #58677f;
+  --rule: #d8e2ef;
+  --display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: var(--navy); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.hero { color: #fff; background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 50%, #0f7fb0 100%); padding: 22px 0 28px; }
+.brandrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.logo-z { width: 32px; height: 32px; border-radius: 9px; background: #fff; color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 19px; }
+.hcp { font-size: 12.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 5px 12px; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); line-height: 1.08; margin: 24px 0 10px; text-wrap: balance; letter-spacing: -0.01em; }
+.hero h1 em { font-style: normal; color: var(--teal-bright); display: block; }
+.hero .lede { margin: 0; max-width: 58ch; color: #dce8f8; }
+
+/* Sticky language bar */
+.bar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.lang-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.seg { display: inline-flex; background: var(--teal-soft); border-radius: 999px; padding: 3px; }
+.seg button { font: inherit; font-size: 14.5px; font-weight: 700; border: 0; background: transparent; color: var(--navy); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(11,58,143,0.3); }
+
+main { padding: 28px 0 10px; display: grid; gap: 36px; }
+h2 { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--navy-deep); margin: 0; text-wrap: balance; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.intro { color: var(--muted); margin: 4px 0 0; max-width: 62ch; font-size: 15.5px; }
+
+/* Compact slide index */
+.index { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.index li { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--rule); }
+.index li:nth-child(-n+2) { border-top: 0; }
+.index li:nth-child(odd) { border-right: 1px solid var(--rule); }
+.index .no { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--teal-soft); color: var(--navy); font-family: var(--display); font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.index .ttl { flex: 1; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+.refs { display: flex; gap: 5px; flex: none; }
+.refs a { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 13.5px; background: var(--navy); color: #fff; transition: transform .15s; }
+.refs a:hover { transform: scale(1.1); background: var(--teal); }
+.note { font-size: 14px; color: var(--muted); margin: 10px 2px 0; }
+
+/* Reference cards */
+button.copy { font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: var(--navy); color: #fff; border: 0; border-radius: 10px; padding: 9px 16px; }
+button.copy:hover { background: var(--navy-deep); }
+#copyStatus { font-size: 14px; color: var(--muted); min-height: 1.2em; text-align: right; margin-top: 4px; }
+ol.biblio { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: ref; }
+ol.biblio li {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 14px;
+  padding: 16px 18px 16px 66px; position: relative; scroll-margin-top: 70px;
+  transition: box-shadow .2s, border-color .2s;
+}
+ol.biblio li::before {
+  counter-increment: ref; content: counter(ref);
+  position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--navy), var(--teal)); color: #fff;
+  font-family: var(--display); font-weight: 800; font-size: 15px; display: grid; place-items: center;
+}
+ol.biblio li:hover { box-shadow: 0 6px 20px rgba(10,40,100,0.08); }
+ol.biblio li.flash { border-color: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
+.supports { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+.pill { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--teal-soft); color: var(--navy); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.what { font-weight: 700; color: var(--navy-deep); }
+.cite { margin: 0; font-size: 15.5px; color: #33425c; }
+.cite .t { font-weight: 700; color: var(--ink); }
+.cite .j { font-style: italic; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a { font-size: 14px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--navy); border-radius: 8px; padding: 3px 11px; }
+.links a:hover { background: var(--navy); color: #fff; }
+
+/* Products */
+.products { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prod { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--navy); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
+.prod.max { border-top-color: var(--teal); }
+.prod .tag { justify-self: start; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--teal-soft); color: var(--navy); border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; }
+.prod .pname { font-family: var(--display); font-weight: 800; color: var(--navy); font-size: 18px; }
+.prod.max .pname { color: #0d7aa6; }
+.prod .dose { font-weight: 700; }
+.prod .ind { font-size: 15px; color: var(--muted); }
+
+footer { margin-top: 36px; background: var(--navy-deep); color: #c9d7ee; font-size: 14.5px; }
+footer .wrap { padding-top: 22px; padding-bottom: 30px; display: grid; gap: 6px; }
+footer p { margin: 0; max-width: 72ch; }
+footer a { color: var(--teal-bright); }
+footer .disc { font-weight: 700; color: #fff; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .index ol { grid-template-columns: 1fr; }
+  .index li:nth-child(2) { border-top: 1px solid var(--rule); }
+  .index li:nth-child(odd) { border-right: 0; }
+  ol.biblio li { padding-left: 18px; padding-top: 58px; }
+  .products { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .refs a, ol.biblio li { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="wordmark"><span class="logo-z" aria-hidden="true">Z</span>Zandra Life Sciences</div>
+      <div class="hcp" data-i18n="hcp">For healthcare professionals</div>
+    </div>
+    <h1>Selen Pro &amp; Selen Pro Max <em data-i18n="h1">References</em></h1>
+    <p class="lede" data-i18n="lede">Full sources for the detailing aid “Not all selenium is the same”. Tap a number to open the source.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap" role="group" aria-label="Language">
+    <span class="lang-label" data-i18n="langLabel">Language</span>
+    <div class="seg">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" id="lang-ua" data-lang="ua" aria-pressed="false">Українська</button>
+      <button type="button" id="lang-uz" data-lang="uz" aria-pressed="false">O‘zbekcha</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<main>
+
+  <section aria-labelledby="idx-h">
+    <div class="sec-head"><h2 id="idx-h" data-i18n="idxH">Look up by slide</h2></div>
+    <nav class="index" aria-labelledby="idx-h">
+      <ol>
+        <li><span class="no">1</span><span class="ttl" data-i18n="s1t">Not all selenium is the same</span><span class="refs"><a href="#ref-1" data-target="ref-1">1</a><a href="#ref-2" data-target="ref-2">2</a></span></li>
+        <li><span class="no">2</span><span class="ttl" data-i18n="s2t">Bioavailability: inorganic vs organic form</span><span class="refs"><a href="#ref-1" data-target="ref-1">1</a><a href="#ref-3" data-target="ref-3">3</a></span></li>
+        <li><span class="no">3</span><span class="ttl" data-i18n="s3t">Pharmacokinetics: the “Trojan horse” strategy</span><span class="refs"><a href="#ref-2" data-target="ref-2">2</a><a href="#ref-3" data-target="ref-3">3</a><a href="#ref-4" data-target="ref-4">4</a></span></li>
+        <li><span class="no">4</span><span class="ttl" data-i18n="s4t">Conversion pathway: from molecule to enzyme</span><span class="refs"><a href="#ref-1" data-target="ref-1">1</a><a href="#ref-3" data-target="ref-3">3</a><a href="#ref-4" data-target="ref-4">4</a></span></li>
+        <li><span class="no">5</span><span class="ttl" data-i18n="s5t">Safety profile and therapeutic window</span><span class="refs"><a href="#ref-5" data-target="ref-5">5</a><a href="#ref-6" data-target="ref-6">6</a></span></li>
+        <li><span class="no">6</span><span class="ttl" data-i18n="s6t">Zandra selection algorithm</span><span class="refs"><a href="#ref-4" data-target="ref-4">4</a><a href="#ref-7" data-target="ref-7">7</a><a href="#ref-8" data-target="ref-8">8</a><a href="#ref-9" data-target="ref-9">9</a></span></li>
+      </ol>
+    </nav>
+    <p class="note" data-i18n="s3note">Slide 3: the plasma curve is a schematic illustration of the concept, not measured data.</p>
+  </section>
+
+  <section id="sources" aria-labelledby="src-h">
+    <div class="sec-head">
+      <div>
+        <h2 id="src-h" data-i18n="srcH">References</h2>
+        <p class="intro" data-i18n="srcIntro">Citations are given in their original language (English).</p>
+      </div>
+      <div>
+        <button class="copy" id="copyAll" type="button" data-i18n="copy">Copy all references</button>
+        <div id="copyStatus" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <ol class="biblio">
+      <li id="ref-1">
+        <div class="supports"><span class="pill" data-used="1, 2, 4">Slides 1, 2, 4</span><span class="what" data-i18n="r1">Absorption 96% vs 34–47%, passive vs active transport, conversion to selenocysteine</span></div>
+        <p class="cite">Ha HY, Alfulaij N, Berry MJ, Seale LA. <span class="t">From selenium absorption to selenoprotein degradation.</span> <span class="j">Biol Trace Elem Res.</span> 2019;192(1):26–37.</p>
+        <div class="links">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6801053/" data-i18n="full">Full text</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31222623/">PubMed</a>
+          <a href="https://doi.org/10.1007/s12011-019-01771-x">DOI</a>
+        </div>
+      </li>
+      <li id="ref-2">
+        <div class="supports"><span class="pill" data-used="1, 3">Slides 1, 3</span><span class="what" data-i18n="r2">Human isotope data: higher absorption and retention of selenomethionine</span></div>
+        <p class="cite">Wastney ME, Combs GF Jr, Canfield WK, Taylor PR, Patterson KY, Hill AD, Moler JE, Patterson BH. <span class="t">A human model of selenium that integrates metabolism from selenite and selenomethionine.</span> <span class="j">J Nutr.</span> 2011;141(4):708–717.</p>
+        <div class="links">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3056583/" data-i18n="full">Full text</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/21289202/">PubMed</a>
+          <a href="https://doi.org/10.3945/jn.110.129049">DOI</a>
+        </div>
+      </li>
+      <li id="ref-3">
+        <div class="supports"><span class="pill" data-used="2, 3, 4">Slides 2, 3, 4</span><span class="what" data-i18n="r3">Selenomethionine uses methionine transport and is stored in body proteins</span></div>
+        <p class="cite">Schrauzer GN. <span class="t">Selenomethionine: a review of its nutritional significance, metabolism and toxicity.</span> <span class="j">J Nutr.</span> 2000;130(7):1653–1656.</p>
+        <div class="links">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/10867031/">PubMed</a>
+          <a href="https://doi.org/10.1093/jn/130.7.1653">DOI</a>
+        </div>
+      </li>
+      <li id="ref-4">
+        <div class="supports"><span class="pill" data-used="3, 4, 6">Slides 3, 4, 6</span><span class="what" data-i18n="r4">Selenium in the thyroid: GPx antioxidant protection and hormone metabolism</span></div>
+        <p class="cite">Ventura M, Melo M, Carrilho F. <span class="t">Selenium and thyroid disease: from pathophysiology to treatment.</span> <span class="j">Int J Endocrinol.</span> 2017;2017:1297658.</p>
+        <div class="links">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5307254/" data-i18n="full">Full text</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/28255299/">PubMed</a>
+          <a href="https://doi.org/10.1155/2017/1297658">DOI</a>
+        </div>
+      </li>
+      <li id="ref-5">
+        <div class="supports"><span class="pill" data-used="5">Slide 5</span><span class="what" data-i18n="r5">Upper intake level 400 µg/day (USA)</span></div>
+        <p class="cite">National Institutes of Health, Office of Dietary Supplements. <span class="t">Selenium: fact sheet for health professionals.</span> Based on the Dietary Reference Intakes of the Food and Nutrition Board, US National Academies.</p>
+        <div class="links">
+          <a href="https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/" data-i18n="full">Full text</a>
+        </div>
+      </li>
+      <li id="ref-6">
+        <div class="supports"><span class="pill" data-used="5">Slide 5</span><span class="what" data-i18n="r6">Upper intake level 255 µg/day (EU, 2023)</span></div>
+        <p class="cite">EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA); Turck D, Bohn T, Castenmiller J, et al. <span class="t">Scientific opinion on the tolerable upper intake level for selenium.</span> <span class="j">EFSA J.</span> 2023;21(1):e07704.</p>
+        <div class="links">
+          <a href="https://doi.org/10.2903/j.efsa.2023.7704" data-i18n="full">Full text</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/36698500/">PubMed</a>
+        </div>
+      </li>
+      <li id="ref-7">
+        <div class="supports"><span class="pill" data-used="6">Slide 6</span><span class="what" data-i18n="r7">Selenomethionine lowers anti-TPO antibodies in Hashimoto’s thyroiditis</span></div>
+        <p class="cite">van Zuuren EJ, Albusta AY, Fedorowicz Z, Carter B, Pijl H. <span class="t">Selenium supplementation for Hashimoto’s thyroiditis.</span> <span class="j">Cochrane Database Syst Rev.</span> 2013;(6):CD010223.</p>
+        <div class="links">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9862303/" data-i18n="full">Full text</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/23744563/">PubMed</a>
+          <a href="https://doi.org/10.1002/14651858.CD010223.pub2">DOI</a>
+        </div>
+      </li>
+      <li id="ref-8">
+        <div class="supports"><span class="pill" data-used="6">Slide 6</span><span class="what" data-i18n="r8">Meta-analysis 2024: selenium lowers anti-TPO antibodies</span></div>
+        <p class="cite">Huwiler VV, Maissen-Abgottspon S, Stanga Z, Mühlebach S, Trepp R, Bally L, Bano A. <span class="t">Selenium supplementation in patients with Hashimoto thyroiditis: a systematic review and meta-analysis of randomized clinical trials.</span> <span class="j">Thyroid.</span> 2024;34(3):295–313.</p>
+        <div class="links">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10951571/" data-i18n="full">Full text</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/38243784/">PubMed</a>
+          <a href="https://doi.org/10.1089/thy.2023.0556">DOI</a>
+        </div>
+      </li>
+      <li id="ref-9">
+        <div class="supports"><span class="pill" data-used="6">Slide 6</span><span class="what" data-i18n="r9">Iodine deficiency as a cause of goitre and thyroid disorders</span></div>
+        <p class="cite">Zimmermann MB, Boelaert K. <span class="t">Iodine deficiency and thyroid disorders.</span> <span class="j">Lancet Diabetes Endocrinol.</span> 2015;3(4):286–295.</p>
+        <div class="links">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/25591468/">PubMed</a>
+          <a href="https://doi.org/10.1016/S2213-8587(14)70225-6">DOI</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="prod-h">
+    <div class="sec-head"><h2 id="prod-h" data-i18n="prodH">The products</h2></div>
+    <div class="products">
+      <div class="prod">
+        <span class="tag" data-i18n="tagAit">AIT / anti-TPO antibodies</span>
+        <span class="pname">Selen Pro</span>
+        <span class="dose" data-i18n="doseP">L-selenomethionine 250 µg (100 µg selenium)</span>
+        <span class="ind" data-i18n="indP">Antioxidant protection of thyrocytes (GPx)</span>
+      </div>
+      <div class="prod max">
+        <span class="tag" data-i18n="tagGoitre">Goitre / iodine deficiency</span>
+        <span class="pname">Selen Pro Max</span>
+        <span class="dose" data-i18n="doseM">L-selenomethionine 250 µg (100 µg selenium) + potassium iodide (100 µg iodine)</span>
+        <span class="ind" data-i18n="indM">Support of hormone synthesis and conversion</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="disc" data-i18n="fDisc">Dietary supplement. Not a medicine. Information intended for healthcare professionals.</p>
+    <p>Zandra Life Sciences · <a href="https://www.zandralifesciences.com/">zandralifesciences.com</a> · <span data-i18n="fRev">References last reviewed November 2026.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    en: {
+      hcp: "For healthcare professionals",
+      h1: "References",
+      lede: "Full sources for the detailing aid “Not all selenium is the same”. Tap a number to open the source.",
+      langLabel: "Language",
+      slide: "Slide", slides: "Slides",
+      idxH: "Look up by slide",
+      s1t: "Not all selenium is the same",
+      s2t: "Bioavailability: inorganic vs organic form",
+      s3t: "Pharmacokinetics: the “Trojan horse” strategy",
+      s4t: "Conversion pathway: from molecule to enzyme",
+      s5t: "Safety profile and therapeutic window",
+      s6t: "Zandra selection algorithm",
+      s3note: "Slide 3: the plasma curve is a schematic illustration of the concept, not measured data.",
+      srcH: "References",
+      srcIntro: "Citations are given in their original language (English).",
+      copy: "Copy all references",
+      copied: "Copied {n} references.",
+      blocked: "Copy was blocked. Select the list and copy it manually.",
+      full: "Full text",
+      r1: "Absorption 96% vs 34–47%, passive vs active transport, conversion to selenocysteine",
+      r2: "Human isotope data: higher absorption and retention of selenomethionine",
+      r3: "Selenomethionine uses methionine transport and is stored in body proteins",
+      r4: "Selenium in the thyroid: GPx antioxidant protection and hormone metabolism",
+      r5: "Upper intake level 400 µg/day (USA)",
+      r6: "Upper intake level 255 µg/day (EU, 2023)",
+      r7: "Selenomethionine lowers anti-TPO antibodies in Hashimoto’s thyroiditis",
+      r8: "Meta-analysis 2024: selenium lowers anti-TPO antibodies",
+      r9: "Iodine deficiency as a cause of goitre and thyroid disorders",
+      prodH: "The products",
+      tagAit: "AIT / anti-TPO antibodies",
+      doseP: "L-selenomethionine 250 µg (100 µg selenium)",
+      indP: "Antioxidant protection of thyrocytes (GPx)",
+      tagGoitre: "Goitre / iodine deficiency",
+      doseM: "L-selenomethionine 250 µg (100 µg selenium) + potassium iodide (100 µg iodine)",
+      indM: "Support of hormone synthesis and conversion",
+      fDisc: "Dietary supplement. Not a medicine. Information intended for healthcare professionals.",
+      fRev: "References last reviewed November 2026."
+    },
+    ua: {
+      hcp: "Для фахівців охорони здоров’я",
+      h1: "Список літератури",
+      lede: "Повний список джерел до матеріалу «Не весь селен однаковий». Натисніть на номер, щоб відкрити джерело.",
+      langLabel: "Мова",
+      slide: "Слайд", slides: "Слайди",
+      idxH: "Пошук за слайдом",
+      s1t: "Не весь селен однаковий",
+      s2t: "Біодоступність: неорганічна vs органічна форма",
+      s3t: "Фармакокінетика: стратегія «троянського коня»",
+      s4t: "Шлях перетворення: від молекули до ферменту",
+      s5t: "Профіль безпеки та терапевтичне вікно",
+      s6t: "Алгоритм вибору від Зандра",
+      s3note: "Слайд 3: крива концентрації в плазмі є схематичною ілюстрацією концепції, а не виміряними даними.",
+      srcH: "Список літератури",
+      srcIntro: "Джерела наведено мовою оригіналу (англійською).",
+      copy: "Скопіювати всі джерела",
+      copied: "Скопійовано джерел: {n}.",
+      blocked: "Копіювання заблоковано. Виділіть список і скопіюйте вручну.",
+      full: "Повний текст",
+      r1: "Всмоктування 96% проти 34–47%, пасивний vs активний транспорт, перетворення на селеноцистеїн",
+      r2: "Ізотопні дані в людей: вище всмоктування та утримання селенометіоніну",
+      r3: "Селенометіонін використовує транспорт метіоніну та накопичується в білках організму",
+      r4: "Селен у щитоподібній залозі: антиоксидантний захист GPx і метаболізм гормонів",
+      r5: "Верхня межа споживання 400 мкг/добу (США)",
+      r6: "Верхня межа споживання 255 мкг/добу (ЄС, 2023)",
+      r7: "Селенометіонін знижує антитіла до ТПО при тиреоїдиті Хашимото",
+      r8: "Метааналіз 2024: селен знижує антитіла до ТПО",
+      r9: "Йододефіцит як причина зобу та захворювань щитоподібної залози",
+      prodH: "Продукти",
+      tagAit: "АІТ / антитіла до ТПО",
+      doseP: "L-селенометіонін 250 мкг (100 мкг селену)",
+      indP: "Антиоксидантний захист тиреоцитів (GPx)",
+      tagGoitre: "Зоб / йододефіцит",
+      doseM: "L-селенометіонін 250 мкг (100 мкг селену) + калію йодид (100 мкг йоду)",
+      indM: "Підтримка синтезу та конверсії гормонів",
+      fDisc: "Дієтична добавка. Не є лікарським засобом. Інформація призначена для фахівців охорони здоров’я.",
+      fRev: "Список літератури перевірено: листопад 2026."
+    },
+    uz: {
+      hcp: "Tibbiyot mutaxassislari uchun",
+      h1: "Adabiyotlar ro‘yxati",
+      lede: "“Hamma selen bir xil emas” materiali uchun to‘liq manbalar ro‘yxati. Manbani ochish uchun raqamni bosing.",
+      langLabel: "Til",
+      slide: "Slayd", slides: "Slaydlar",
+      idxH: "Slayd bo‘yicha qidirish",
+      s1t: "Hamma selen bir xil emas",
+      s2t: "Biologik mavjudlik: noorganik va organik shakl",
+      s3t: "Farmakokinetika: “Troya oti” strategiyasi",
+      s4t: "O‘zgarish yo‘li: molekuladan fermentgacha",
+      s5t: "Xavfsizlik profili va terapevtik oyna",
+      s6t: "Zandra tanlov algoritmi",
+      s3note: "3-slayd: plazma egri chizig‘i konsepsiyaning sxematik tasviri bo‘lib, o‘lchangan ma’lumot emas.",
+      srcH: "Adabiyotlar ro‘yxati",
+      srcIntro: "Manbalar asl tilida (ingliz tilida) keltirilgan.",
+      copy: "Barcha manbalarni nusxalash",
+      copied: "{n} ta manba nusxalandi.",
+      blocked: "Nusxalash bloklandi. Ro‘yxatni belgilab, qo‘lda nusxalang.",
+      full: "To‘liq matn",
+      r1: "So‘rilish 96% va 34–47%, passiv va faol tashish, selenosisteinga aylanish",
+      r2: "Odamlardagi izotop ma’lumotlari: selenometioninning yuqoriroq so‘rilishi va ushlanishi",
+      r3: "Selenometionin metionin tashish tizimidan foydalanadi va organizm oqsillarida to‘planadi",
+      r4: "Qalqonsimon bezdagi selen: GPx antioksidant himoyasi va gormonlar almashinuvi",
+      r5: "Yuqori iste’mol chegarasi kuniga 400 mkg (AQSh)",
+      r6: "Yuqori iste’mol chegarasi kuniga 255 mkg (YeI, 2023)",
+      r7: "Selenometionin Xashimoto tireoiditida TPO ga qarshi antitanachalarni kamaytiradi",
+      r8: "2024-yilgi meta-tahlil: selen TPO ga qarshi antitanachalarni kamaytiradi",
+      r9: "Yod tanqisligi buqoq va qalqonsimon bez kasalliklarining sababi sifatida",
+      prodH: "Mahsulotlar",
+      tagAit: "AIT / TPO ga qarshi antitanachalar",
+      doseP: "L-selenometionin 250 mkg (100 mkg selen)",
+      indP: "Tireotsitlarning antioksidant himoyasi (GPx)",
+      tagGoitre: "Buqoq / yod tanqisligi",
+      doseM: "L-selenometionin 250 mkg (100 mkg selen) + kaliy yodid (100 mkg yod)",
+      indM: "Gormonlar sintezi va konversiyasini qo‘llab-quvvatlash",
+      fDisc: "Biologik faol qo‘shimcha. Dori vositasi emas. Ma’lumot tibbiyot mutaxassislari uchun mo‘ljallangan.",
+      fRev: "Manbalar oxirgi marta tekshirilgan: 2026-yil noyabr."
+    }
+  };
+  var htmlLang = { en: "en", ua: "uk", uz: "uz" };
+  var current = "en";
+
+  function apply(lang) {
+    if (!T[lang]) lang = "en";
+    current = lang;
+    var d = T[lang];
+    document.documentElement.lang = htmlLang[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (d[k] != null) el.textContent = d[k];
+    });
+    document.querySelectorAll("[data-used]").forEach(function (el) {
+      var list = el.getAttribute("data-used");
+      el.textContent = (list.indexOf(",") > -1 ? d.slides : d.slide) + " " + list;
+    });
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    document.getElementById("copyStatus").textContent = "";
+  }
+
+  function fromHash() {
+    var h = (location.hash || "").replace("#", "").toLowerCase();
+    if (h === "uk") h = "ua";
+    return T[h] ? h : null;
+  }
+
+  // Start language: #en / #ua / #uz in the link wins, then the viewer's last choice, else English.
+  var start = fromHash();
+  if (!start) { try { start = localStorage.getItem("selenRefLang"); } catch (e) {} }
+  apply(start || "en");
+
+  window.addEventListener("hashchange", function () { var h = fromHash(); if (h) apply(h); });
+
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      apply(lang);
+      try { localStorage.setItem("selenRefLang", lang); } catch (e) {}
+      try { history.replaceState(null, "", "#" + lang); } catch (e) {}
+    });
+  });
+
+  // Reference badges scroll without touching the hash, so the language link stays intact.
+  document.querySelectorAll("a[data-target]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var el = document.getElementById(a.getAttribute("data-target"));
+      if (!el) return;
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      document.querySelectorAll(".flash").forEach(function (x) { x.classList.remove("flash"); });
+      el.classList.add("flash");
+      setTimeout(function () { el.classList.remove("flash"); }, 2200);
+    });
+  });
+
+  var status = document.getElementById("copyStatus");
+  document.getElementById("copyAll").addEventListener("click", function () {
+    var lines = [];
+    document.querySelectorAll("ol.biblio li").forEach(function (li, i) {
+      var text = li.querySelector(".cite").textContent.replace(/\s+/g, " ").trim();
+      var doi = li.querySelector('a[href*="doi.org"]');
+      var url = doi ? doi.getAttribute("href") : li.querySelector(".links a").getAttribute("href");
+      lines.push((i + 1) + ". " + text + " " + url);
+    });
+    var d = T[current];
+    try {
+      navigator.clipboard.writeText(lines.join("\n")).then(function () {
+        status.textContent = d.copied.replace("{n}", lines.length);
+      }, function () { status.textContent = d.blocked; });
+    } catch (e) { status.textContent = d.blocked; }
+  });
+})();
+</script>
+</body>
+</html>
